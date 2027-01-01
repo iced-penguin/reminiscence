@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reminiscence UI Mockups</title>
+  <style>
+    :root {
+      --bg: #f3f3f1;
+      --panel: #ffffff;
+      --panel-2: #f7f7f5;
+      --line: #d8d8d3;
+      --text: #20201e;
+      --muted: #70706a;
+      --accent: #315f52;
+      --accent-soft: #e8f0ed;
+      --warning: #8a5b12;
+      --warning-soft: #fff4dc;
+      --danger: #a33a32;
+      --danger-soft: #fbeae7;
+      --selected: #dceae5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .review-bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 18px; background: #262724; color: #fff; font-size: 12px; }
+    .review-bar strong { letter-spacing: .02em; }
+    .review-bar nav { display: flex; flex-wrap: wrap; gap: 12px; }
+    .review-bar a { text-decoration: none; opacity: .85; }
+    .review-bar a:hover { opacity: 1; }
+    .page { min-height: 760px; padding: 24px 18px 48px; }
+    .page + .page { border-top: 12px solid #e5e5e1; }
+    .page-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 14px; }
+    .page-heading h1 { margin: 0; font-size: 19px; }
+    .page-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .badge { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 8px; background: var(--panel); font-size: 11px; white-space: nowrap; }
+    .badge.warning { border-color: #dec994; background: var(--warning-soft); color: var(--warning); }
+    .badge.error { border-color: #dda9a3; background: var(--danger-soft); color: var(--danger); }
+    .shell { display: grid; grid-template-columns: 210px minmax(520px, 1fr) 300px; height: 680px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: 0 12px 28px rgba(0,0,0,.06); }
+    .left, .right { min-width: 0; background: var(--panel-2); }
+    .left { border-right: 1px solid var(--line); padding: 14px 12px; }
+    .right { border-left: 1px solid var(--line); }
+    .main { min-width: 0; display: grid; grid-template-rows: 52px 1fr 56px; }
+    .topbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+    .topbar .search { flex: 1; height: 34px; display: flex; align-items: center; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--muted); font-size: 12px; }
+    .button { height: 34px; border: 1px solid var(--line); border-radius: 7px; padding: 0 10px; background: var(--panel); color: var(--text); font-size: 12px; }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .button.danger { border-color: var(--danger); background: var(--danger); color: #fff; }
+    .nav-title { margin: 14px 8px 6px; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .nav-title:first-child { margin-top: 4px; }
+    .nav-item { display: flex; align-items: center; justify-content: space-between; min-height: 34px; margin: 2px 0; padding: 7px 8px; border-radius: 6px; font-size: 12px; }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .nav-item .count { color: var(--muted); font-size: 10px; }
+    .filter { margin: 8px; padding: 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); font-size: 11px; }
+    .filter strong { display: block; margin-bottom: 8px; font-size: 11px; }
+    .checkbox-row { display: flex; gap: 7px; align-items: center; margin: 7px 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(100px, 1fr)); gap: 8px; align-content: start; overflow: auto; padding: 12px; }
+    .card { position: relative; min-width: 0; height: 168px; border: 1px solid transparent; border-radius: 7px; overflow: hidden; background: var(--panel-2); }
+    .card.selected { border: 2px solid var(--accent); background: var(--selected); }
+    .thumb { height: 128px; border-radius: 6px 6px 0 0; overflow: hidden; background: #ddd; }
+    .thumb svg { display: block; width: 100%; height: 100%; }
+    .card-meta { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 5px 7px; background: var(--panel); font-size: 10px; }
+    .card-meta .name { min-width: 0; }
+    .card-meta .name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-meta .name span { color: var(--muted); }
+    .heart { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); font-size: 12px; }
+    .heart.on { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .format { position: absolute; top: 7px; left: 7px; border-radius: 4px; padding: 3px 5px; background: rgba(255,255,255,.92); font-size: 9px; font-weight: 700; }
+    .selection-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: var(--panel); }
+    .selection-bar .count { margin-right: auto; font-size: 12px; font-weight: 700; }
+    .preview { height: 260px; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background: #deded8; }
+    .preview svg { width: 100%; height: 100%; }
+    .detail-body { height: 420px; overflow: auto; padding: 12px 14px; }
+    .detail-body h2 { margin: 0 0 4px; font-size: 15px; }
+    .detail-body .path { margin: 0 0 12px; color: var(--muted); font-size: 10px; word-break: break-all; }
+    .section { margin: 12px 0; padding-top: 11px; border-top: 1px solid var(--line); }
+    .section h3 { margin: 0 0 8px; font-size: 11px; }
+    .field { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 8px; margin: 7px 0; font-size: 11px; }
+    .field label { color: var(--muted); }
+    .field input { min-width: 0; height: 30px; border: 1px solid var(--line); border-radius: 5px; padding: 0 8px; background: var(--panel); color: var(--text); }
+    .segment { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .segment span { padding: 7px; text-align: center; font-size: 11px; }
+    .segment .active { background: var(--accent); color: #fff; }
+    .notice { display: flex; gap: 8px; margin: 10px 0; padding: 9px; border: 1px solid #dec994; border-radius: 7px; background: var(--warning-soft); color: #674810; font-size: 11px; }
+    .compare-shell { height: 620px; display: grid; grid-template-rows: 52px 1fr 48px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 12px 28px rgba(0,0,0,.06); }
+    .compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); }
+    .compare-card { display: grid; grid-template-rows: 1fr 74px; min-width: 0; background: var(--panel); }
+    .compare-card .image { display: grid; place-items: center; overflow: hidden; background: #ddd; }
+    .compare-card svg { width: 100%; height: 100%; }
+    .compare-meta { display: flex; justify-content: space-between; padding: 10px 12px; border-top: 1px solid var(--line); font-size: 11px; }
+    .compare-meta strong { display: block; margin-bottom: 4px; }
+    .compare-footer { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-top: 1px solid var(--line); }
+    .compare-footer .spacer { margin-right: auto; }
+    .modal-page { display: grid; place-items: center; min-height: 620px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(rgba(32,32,30,.24), rgba(32,32,30,.24)), #e4e4df; }
+    .modal { width: min(720px, calc(100% - 40px)); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 20px 60px rgba(0,0,0,.22); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .modal-header h2 { margin: 0; font-size: 16px; }
+    .modal-body { max-height: 430px; overflow: auto; padding: 14px 16px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+    .photo-row { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .photo-row:last-child { border-bottom: 0; }
+    .mini-thumb { width: 64px; height: 48px; border-radius: 5px; overflow: hidden; background: #ddd; }
+    .mini-thumb svg { width: 100%; height: 100%; }
+    .photo-row strong { display: block; font-size: 12px; }
+    .photo-row small { color: var(--muted); font-size: 10px; }
+    .file-list { margin: 10px 0; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+    .file-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; padding: 9px 10px; border-bottom: 1px solid var(--line); font-size: 11px; }
+    .file-row:last-child { border-bottom: 0; }
+    .file-row code { display: block; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+    .library-shell { height: 620px; display: grid; grid-template-columns: 230px 1fr; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+    .library-main { min-width: 0; padding: 16px; }
+    .library-table { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .table-row { display: grid; grid-template-columns: 1.4fr 1fr 90px 120px; align-items: center; gap: 10px; min-height: 58px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 11px; }
+    .table-row:last-child { border-bottom: 0; }
+    .table-row.header { min-height: 38px; background: var(--panel-2); color: var(--muted); font-weight: 700; }
+    .state-ok { color: var(--accent); font-weight: 700; }
+    .job-strip { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 12px; padding: 10px 12px; border: 1px solid #dec994; border-radius: 8px; background: var(--warning-soft); font-size: 11px; }
+    .progress { height: 6px; margin-top: 7px; border-radius: 999px; overflow: hidden; background: #e1d1a9; }
+    .progress::before { content: ""; display: block; width: 72%; height: 100%; background: var(--warning); }
+    .candidate-page { height: 620px; display: grid; grid-template-columns: 260px 1fr 260px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+    .candidate-list { border-right: 1px solid var(--line); padding: 10px; background: var(--panel-2); }
+    .candidate-center { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+    .candidate-side { border-left: 1px solid var(--line); padding: 12px; font-size: 11px; }
+    .candidate-card { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel-2); }
+    .candidate-card .thumb { height: 320px; }
+    .candidate-card .label { padding: 8px; text-align: center; font-size: 11px; }
+    .candidate-item { padding: 9px; border-radius: 7px; font-size: 11px; }
+    .candidate-item.active { background: var(--selected); }
+    .candidate-item strong { display: block; }
+    .candidate-item span { color: var(--muted); }
+    .small-note { color: var(--muted); font-size: 10px; }
+    .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .status-card { border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--panel); font-size: 11px; }
+    .status-card strong { display: block; margin-bottom: 5px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header class="review-bar">
+    <strong>REMINISCENCE / 静止モックアップ（レビュー用）</strong>
+    <nav aria-label="グローバルナビゲーション">
+      <a href="#list">写真一覧</a>
+      <a href="#library">ライブラリ</a>
+      <a href="#pairs">ペア候補</a>
+      <a href="#jobs">ジョブ</a>
+      <a href="#backup">バックアップ・復元</a>
+    </nav>
+  </header>
+
+  <section class="page" id="list">
+    <div class="page-heading">
+      <div><h1>1. 写真一覧</h1><p>優先画面 / 通常・選択・部分成功を確認できる静止状態</p></div>
+      <span class="badge">2,416枚 / 3ペーン</span>
+    </div>
+    <div class="shell">
+      <aside class="left">
+        <div class="nav-title">ライブラリ</div>
+        <div class="nav-item active"><span>すべての写真</span><span class="count">2,416</span></div>
+        <div class="nav-item"><span>Pictures/Nikon</span><span class="count">1,980</span></div>
+        <div class="nav-item"><span>旅の写真</span><span class="count">436</span></div>
+        <div class="nav-title">スマートフィルター</div>
+        <div class="nav-item"><span>お気に入り</span><span class="count">128</span></div>
+        <div class="nav-title">フィルター</div>
+        <div class="filter">
+          <strong>撮影日</strong>
+          <div class="checkbox-row">2026/12/01 - 2026/12/31</div>
+          <strong>形式</strong>
+          <div class="checkbox-row">□ JPEG  □ NEF  □ ペア</div>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="topbar">
+          <div class="search">キーワード、撮影日、メタデータを検索</div>
+          <button class="button">並び替え: 撮影日 ↓</button>
+          <button class="button">フィルター</button>
+        </div>
+        <div class="grid">
+          <div class="card selected">
+            <div class="format">JPEG + NEF</div>
+            <div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#9da89b"/><circle cx="124" cy="34" fill="#e6d5a2" r="18"/><path d="M0 94L43 55l32 30 26-22 59 65H0z" fill="#596d5c"/><path d="M0 112c45-20 87-13 160 8v8H0z" fill="#3f5144"/></svg></div>
+            <div class="card-meta"><div class="name"><strong>DSC_0001</strong><span>2026/12/31 10:30</span></div><span class="heart on">♥</span></div>
+          </div>
+          <div class="card selected">
+            <div class="format">JPEG + NEF</div>
+            <div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#d0c2a6"/><rect y="80" width="160" height="48" fill="#71817a"/><circle cx="80" cy="58" r="33" fill="#f1eee5"/><circle cx="80" cy="58" r="20" fill="#8e6d55"/><path d="M46 98h68" stroke="#a34d40" stroke-width="7"/></svg></div>
+            <div class="card-meta"><div class="name"><strong>DSC_0002</strong><span>2026/12/31 10:31</span></div><span class="heart">♡</span></div>
+          </div>
+          <div class="card">
+            <div class="format">JPEG</div>
+            <div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#93aabd"/><path d="M0 84l38-38 35 30 30-24 57 54v22H0z" fill="#5f6d73"/><circle cx="122" cy="28" r="13" fill="#fff1b8"/></svg></div>
+            <div class="card-meta"><div class="name"><strong>DSC_0003</strong><span>撮影日不明</span></div><span class="heart">♡</span></div>
+          </div>
+          <div class="card">
+            <div class="format">NEF プレビュー</div>
+            <div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#bfc0ad"/><rect x="18" y="20" width="124" height="88" rx="5" fill="#596351"/><circle cx="80" cy="64" r="23" fill="#b0a584"/><path d="M35 20l90 88M125 20L35 108" stroke="#7d8168" stroke-width="3"/></svg></div>
+            <div class="card-meta"><div class="name"><strong>DSC_0004</strong><span>埋め込みプレビュー</span></div><span class="heart">♡</span></div>
+          </div>
+          <div class="card"><div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#c5bfaf"/><path d="M20 128V55l60-38 60 38v73z" fill="#7a7d70"/><rect x="67" y="76" width="26" height="52" fill="#41443d"/></svg></div><div class="card-meta"><div class="name"><strong>DSC_0005</strong><span>2026/12/30 15:10</span></div><span class="heart">♡</span></div></div>
+          <div class="card"><div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#a8bac1"/><circle cx="42" cy="38" r="18" fill="#f2dc9a"/><path d="M0 92c44-30 76-28 160-4v40H0z" fill="#5d7567"/></svg></div><div class="card-meta"><div class="name"><strong>DSC_0006</strong><span>2026/12/30 15:11</span></div><span class="heart">♡</span></div></div>
+          <div class="card"><div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#c2aeb0"/><rect x="20" y="24" width="120" height="80" fill="#6c6b66"/><circle cx="80" cy="64" r="28" fill="#d9cfb2"/></svg></div><div class="card-meta"><div class="name"><strong>DSC_0007</strong><span>2026/12/30 15:12</span></div><span class="heart on">♥</span></div></div>
+          <div class="card"><div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#aaaeb0"/><path d="M0 128V72l35-28 30 20 29-40 66 64v40z" fill="#626d6f"/></svg></div><div class="card-meta"><div class="name"><strong>DSC_0008</strong><span>2026/12/30 15:13</span></div><span class="heart">♡</span></div></div>
+        </div>
+        <div class="selection-bar">
+          <span class="count">2枚選択中</span>
+          <button class="button">お気に入りをON</button>
+          <button class="button">一括編集</button>
+          <button class="button primary">比較へ</button>
+          <button class="button danger">削除</button>
+        </div>
+      </main>
+      <aside class="right">
+        <div class="preview"><svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="260" fill="#a4aa9a"/><circle cx="236" cy="65" r="31" fill="#eadba8"/><path d="M0 188L80 100l64 58 52-43 104 105v40H0z" fill="#596e5d"/><path d="M0 220c86-34 171-23 300 12v28H0z" fill="#405649"/></svg></div>
+        <div class="detail-body">
+          <h2>DSC_0001</h2>
+          <p class="path">/Volumes/Pictures/Nikon/2026/DSC_0001.jpg</p>
+          <div class="segment"><span class="active">JPEG</span><span>NEF</span></div>
+          <div class="section">
+            <h3>メタデータ</h3>
+            <div class="field"><label>撮影日時</label><input value="2026-12-31 10:30"></div>
+            <div class="field"><label>カメラ</label><input value="NIKON Z fc"></div>
+            <div class="field"><label>レンズ</label><input value="不明"></div>
+            <div class="field"><label>キーワード</label><input value="冬景色, 散歩"></div>
+          </div>
+          <div class="section">
+            <h3>選択状態</h3>
+            <span class="heart on">♥</span> お気に入り: ON
+          </div>
+          <div class="section">
+            <h3>関連付け</h3>
+            <p class="small-note">JPEG + NEF / 自動ペア（ファイル名一致）</p>
+            <button class="button">ペアを解除</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page" id="detail">
+    <div class="page-heading">
+      <div><h1>2. 写真詳細</h1><p>一覧から選択した写真の詳細とNEF/JPEG切り替え</p></div>
+      <span class="badge">保存済み</span>
+    </div>
+    <div class="shell" style="grid-template-columns: 210px minmax(520px, 1fr) 340px">
+      <aside class="left">
+        <div class="nav-title">写真一覧へ戻る</div>
+        <div class="nav-item active"><span>選択中の写真</span></div>
+        <div class="nav-item"><span>前の写真</span></div>
+        <div class="nav-item"><span>次の写真</span></div>
+        <div class="nav-title">操作</div>
+        <div class="nav-item"><span>類似写真を探す</span></div>
+      </aside>
+      <main style="display:grid; grid-template-rows:52px 1fr; min-width:0">
+        <div class="topbar">
+          <button class="button">← 一覧へ戻る</button>
+          <span style="margin-left:auto" class="badge">JPEG優先表示</span>
+        </div>
+        <div class="preview" style="height:628px">
+          <svg viewBox="0 0 800 628" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="628" fill="#8e9d91"/><circle cx="650" cy="150" r="70" fill="#eadca5"/><path d="M0 470L170 230l130 130 105-80 395 300v48H0z" fill="#596e5d"/><path d="M0 530c180-70 380-55 800 30v68H0z" fill="#405649"/></svg>
+        </div>
+      </main>
+      <aside class="right">
+        <div class="detail-body" style="height:680px">
+          <h2>冬の散歩</h2>
+          <p class="path">DSC_0001 / ペア写真</p>
+          <div class="segment"><span class="active">JPEG 表示中</span><span>NEF</span></div>
+          <div class="notice">NEF表示は埋め込みプレビューです。RAW現像結果ではありません。</div>
+          <div class="section">
+            <h3>アプリ編集メタデータ</h3>
+            <div class="field"><label>タイトル</label><input value="冬の散歩"></div>
+            <div class="field"><label>説明</label><input value="雪の前の朝"></div>
+            <div class="field"><label>キーワード</label><input value="冬景色, 散歩"></div>
+            <div class="field"><label>お気に入り</label><input value="ON"></div>
+          </div>
+          <div class="section">
+            <h3>読み取りメタデータ</h3>
+            <div class="field"><label>撮影日時</label><input value="2026-12-31 10:30"></div>
+            <div class="field"><label>カメラ</label><input value="NIKON Z fc"></div>
+            <div class="field"><label>レンズ</label><input value="NIKKOR Z DX 16-50"></div>
+          </div>
+          <div class="section">
+            <button class="button primary">メタデータを保存</button>
+            <button class="button">類似検索</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page" id="similar-results">
+    <div class="page-heading">
+      <div><h1>類似検索結果一覧</h1><p>基準写真「冬の散歩」から類似度順に表示</p></div>
+      <span class="badge">32件の候補</span>
+    </div>
+    <div class="shell" style="grid-template-columns: 210px minmax(520px, 1fr) 300px">
+      <aside class="left">
+        <div class="nav-title">基準写真</div>
+        <div class="mini-thumb" style="width:100%;height:120px"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#98a79a"/><circle cx="124" cy="34" r="18" fill="#eadca5"/><path d="M0 94L43 55l32 30 26-22 59 65H0z" fill="#596e5d"/></svg></div>
+        <div class="nav-item" style="margin-top:10px"><span>冬の散歩</span></div>
+        <div class="nav-title">並び替え</div>
+        <div class="nav-item active"><span>類似度の高い順</span></div>
+        <div class="nav-item"><span>撮影日の新しい順</span></div>
+      </aside>
+      <main class="main" style="grid-template-rows:52px 1fr">
+        <div class="topbar">
+          <span class="badge">類似度は参考情報です</span>
+          <span style="margin-left:auto" class="small-note">誤検出の可能性があります</span>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(4,minmax(100px,1fr))">
+          <div class="card selected"><div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#98a79a"/><circle cx="124" cy="34" r="18" fill="#eadca5"/><path d="M0 94L43 55l32 30 26-22 59 65H0z" fill="#596e5d"/></svg></div><div class="card-meta"><div class="name"><strong>DSC_0009</strong><span>類似度 92%</span></div><span class="heart">♡</span></div></div>
+          <div class="card"><div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#a8bac1"/><circle cx="42" cy="38" r="18" fill="#f2dc9a"/><path d="M0 92c44-30 76-28 160-4v40H0z" fill="#5d7567"/></svg></div><div class="card-meta"><div class="name"><strong>DSC_0114</strong><span>類似度 87%</span></div><span class="heart">♡</span></div></div>
+          <div class="card"><div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#c5bfaf"/><path d="M20 128V55l60-38 60 38v73z" fill="#7a7d70"/></svg></div><div class="card-meta"><div class="name"><strong>DSC_0140</strong><span>類似度 81%</span></div><span class="heart">♡</span></div></div>
+          <div class="card"><div class="thumb"><svg viewBox="0 0 160 128" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="128" fill="#93aabd"/><path d="M0 84l38-38 35 30 30-24 57 54v22H0z" fill="#5f6d73"/></svg></div><div class="card-meta"><div class="name"><strong>DSC_0198</strong><span>類似度 76%</span></div><span class="heart">♡</span></div></div>
+        </div>
+      </main>
+      <aside class="right">
+        <div class="detail-body" style="height:680px">
+          <h2>検索候補</h2>
+          <div class="section">
+            <h3>選択中</h3>
+            <p><strong>DSC_0009</strong></p>
+            <p class="small-note">JPEG + NEF / 類似度 92%</p>
+          </div>
+          <div class="notice">スコアだけを根拠に画像を削除しません。</div>
+          <div class="section">
+            <button class="button primary" style="width:100%;margin-bottom:8px">比較画面へ</button>
+            <button class="button" style="width:100%">基準写真へ戻る</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page" id="jobs">
+    <div class="page-heading">
+      <div><h1>処理中ジョブ</h1><p>類似検索の特徴量計算と検索ジョブを確認</p></div>
+      <span class="badge warning">処理中 1件</span>
+    </div>
+    <div class="library-shell">
+      <aside class="left">
+        <div class="nav-title">グローバル</div>
+        <div class="nav-item"><span>写真一覧</span></div>
+        <div class="nav-item"><span>ライブラリ</span></div>
+        <div class="nav-item"><span>ペア候補</span><span class="count">3</span></div>
+        <div class="nav-item active"><span>ジョブ</span><span class="count">1</span></div>
+        <div class="nav-item"><span>バックアップ・復元</span></div>
+      </aside>
+      <main class="library-main">
+        <div class="topbar" style="padding:0 0 12px;border-bottom:0">
+          <h2 style="margin:0;font-size:16px">ジョブ一覧</h2>
+        </div>
+        <div class="library-table">
+          <div class="table-row header"><span>ジョブ</span><span>対象</span><span>進捗</span><span>操作</span></div>
+          <div class="table-row"><div><strong>類似検索特徴量の計算</strong><br><span class="small-note">バックグラウンド処理</span></div><span>冬の散歩を基準<br><span class="small-note">全2,416枚</span></span><span>72%<div class="progress"></div></span><div><button class="button">詳細</button> <button class="button">取消</button></div></div>
+          <div class="table-row"><div><strong>サムネイル生成</strong><br><span class="small-note">完了</span></div><span>旅の写真<br><span class="small-note">436枚</span></span><span class="state-ok">完了</span><button class="button">詳細</button></div>
+          <div class="table-row"><div><strong>ライブラリ再スキャン</strong><br><span class="small-note">完了</span></div><span>Pictures/Nikon</span><span class="state-ok">完了</span><button class="button">詳細</button></div>
+        </div>
+        <div class="job-strip">
+          <div><strong>類似検索特徴量の計算</strong><div class="progress"></div><span class="small-note">1,742 / 2,416 完了・中断・再開可</span></div>
+          <div><button class="button">再スキャンへ戻る</button> <button class="button">類似検索結果へ</button></div>
+        </div>
+        <div class="notice">未処理の特徴量はバックグラウンドで生成します。完了後に類似度順の一覧へ進めます。</div>
+      </main>
+    </div>
+  </section>
+
+  <section class="page" id="compare">
+    <div class="page-heading">
+      <div><h1>3. 複数枚比較</h1><p>一覧で選択した写真を別ワークスペースで並べて確認</p></div>
+      <span class="badge warning">比較枚数・同期方法は未決</span>
+    </div>
+    <div class="compare-shell">
+      <div class="topbar">
+        <button class="button">← 写真一覧へ戻る</button>
+        <strong style="margin-left:8px;font-size:12px">3枚を比較中</strong>
+        <span class="spacer"></span>
+        <button class="button">ズーム同期: OFF</button>
+        <button class="button">スクロール同期: OFF</button>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card"><div class="image"><svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#98a79a"/><circle cx="320" cy="90" r="48" fill="#eedca6"/><path d="M0 360L110 170l90 100 70-60 130 150v140H0z" fill="#596e5d"/></svg></div><div class="compare-meta"><div><strong>DSC_0001</strong><span>JPEG / お気に入り ON</span></div><span class="heart on">♥</span></div></div>
+        <div class="compare-card"><div class="image"><svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#c9b999"/><circle cx="200" cy="220" r="120" fill="#ebe6d7"/><circle cx="200" cy="220" r="74" fill="#9a765b"/><path d="M100 400h200" stroke="#a34d40" stroke-width="24"/></svg></div><div class="compare-meta"><div><strong>DSC_0002</strong><span>JPEG + NEF / お気に入り OFF</span></div><span class="heart">♡</span></div></div>
+        <div class="compare-card"><div class="image"><svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" fill="#95adbd"/><path d="M0 330l110-120 90 80 70-70 130 120v160H0z" fill="#5d6d73"/><circle cx="300" cy="95" r="38" fill="#fff0b7"/></svg></div><div class="compare-meta"><div><strong>DSC_0003</strong><span>撮影日不明 / お気に入り OFF</span></div><span class="heart">♡</span></div></div>
+      </div>
+      <div class="compare-footer"><button class="button">100%</button><span class="spacer"></span><button class="button">選択を解除</button><button class="button danger">削除確認へ</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="delete">
+    <div class="page-heading">
+      <div><h1>4. 削除確認</h1><p>ゴミ箱へ移動する実ファイルを実行前に再確認</p></div>
+      <span class="badge error">破壊的操作</span>
+    </div>
+    <div class="modal-page">
+      <div class="modal">
+        <div class="modal-header"><h2>選択した写真を削除しますか？</h2><span class="badge error">ゴミ箱へ移動</span></div>
+        <div class="modal-body">
+          <div class="notice" style="border-color:#dda9a3;background:var(--danger-soft);color:var(--danger)">
+            サイドカー（.xmp、.nksc、.acr）は削除対象外です。ゴミ箱へ移動できない場合は完全削除しません。
+          </div>
+          <div class="photo-row">
+            <div class="mini-thumb"><svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="48" fill="#98a79a"/><path d="M0 40L20 16l16 17 10-12 18 21H0z" fill="#596e5d"/></svg></div>
+            <div><strong>冬の散歩（DSC_0001）</strong><small>JPEG 1件 + NEF 1件</small></div>
+            <label class="checkbox-row"><input type="checkbox" checked> 写真ごと削除</label>
+          </div>
+          <div class="photo-row">
+            <div class="mini-thumb"><svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="48" fill="#c9b999"/><circle cx="32" cy="22" r="15" fill="#ebe6d7"/></svg></div>
+            <div><strong>DSC_0002</strong><small>JPEG 1件 + NEF 1件</small></div>
+            <label class="checkbox-row"><input type="checkbox" checked> 写真ごと削除</label>
+          </div>
+          <div class="file-list">
+            <div class="file-row"><span class="badge">JPEG</span><div><strong>DSC_0001.jpg</strong><code>/Volumes/Pictures/Nikon/2026/DSC_0001.jpg</code></div><span>24.8 MB</span></div>
+            <div class="file-row"><span class="badge">NEF</span><div><strong>DSC_0001.nef</strong><code>/Volumes/Pictures/Nikon/2026/DSC_0001.nef</code></div><span>48.1 MB</span></div>
+            <div class="file-row"><span class="badge">JPEG</span><div><strong>DSC_0002.jpg</strong><code>/Volumes/Pictures/Nikon/2026/DSC_0002.jpg</code></div><span>25.2 MB</span></div>
+            <div class="file-row"><span class="badge">NEF</span><div><strong>DSC_0002.nef</strong><code>/Volumes/Pictures/Nikon/2026/DSC_0002.nef</code></div><span>47.6 MB</span></div>
+          </div>
+          <div class="status-grid">
+            <div class="status-card"><strong>4</strong>削除予定ファイル</div>
+            <div class="status-card"><strong>0</strong>サイドカー対象外</div>
+            <div class="status-card"><strong>確認済み</strong>実行前再検証</div>
+          </div>
+        </div>
+        <div class="modal-footer"><button class="button">キャンセル</button><button class="button danger">ゴミ箱へ4ファイルを移動</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="library">
+    <div class="page-heading">
+      <div><h1>5. ライブラリ・再スキャン</h1><p>登録フォルダーとジョブ状態を確認</p></div>
+      <span class="badge">外付けボリューム接続中</span>
+    </div>
+    <div class="library-shell">
+      <aside class="left">
+        <div class="nav-title">グローバル</div>
+        <div class="nav-item"><span>写真一覧</span></div>
+        <div class="nav-item active"><span>ライブラリ</span></div>
+        <div class="nav-item"><span>ペア候補</span><span class="count">3</span></div>
+        <div class="nav-item"><span>ジョブ</span><span class="count">1</span></div>
+        <div class="nav-item"><span>バックアップ・復元</span></div>
+      </aside>
+      <main class="library-main">
+        <div class="topbar" style="padding:0 0 12px;border-bottom:0">
+          <h2 style="margin:0;font-size:16px">登録ライブラリ</h2>
+          <button class="button primary" style="margin-left:auto">フォルダーを登録</button>
+        </div>
+        <div class="library-table">
+          <div class="table-row header"><span>フォルダー</span><span>最終スキャン</span><span>写真数</span><span>操作</span></div>
+          <div class="table-row"><div><strong>Pictures/Nikon</strong> <button class="button" title="再スキャン">↻</button><br><span class="small-note">/Volumes/Pictures/Nikon</span><div class="progress"></div></div><span>2026/12/31 12:10<br><span class="small-note">成功</span></span><span>1,980枚</span><button class="button">再スキャン</button></div>
+          <div class="table-row"><div><strong>旅の写真</strong> <button class="button" title="再スキャン">↻</button><br><span class="small-note">/Users/example/Pictures/Travel</span></div><span>2026/12/30 18:22<br><span class="small-note">成功</span></span><span>436枚</span><button class="button">再スキャン</button></div>
+        </div>
+        <div class="job-strip">
+          <div><strong>再スキャン中</strong><div class="progress"></div><span class="small-note">現在検出される写真へ一覧を更新中</span></div>
+          <div><button class="button">ジョブ詳細</button> <button class="button">取消</button></div>
+        </div>
+        <div class="notice">ボリュームが切断された場合は再スキャンを開始せず、切断ライブラリを一覧の対象から除外します。</div>
+      </main>
+    </div>
+  </section>
+
+  <section class="page" id="pairs">
+    <div class="page-heading">
+      <div><h1>6. ペア候補</h1><p>曖昧なNEF/JPEG関連付けは利用者が承認・拒否</p></div>
+      <span class="badge warning">3件の候補</span>
+    </div>
+    <div class="candidate-page">
+      <aside class="candidate-list">
+        <div class="nav-title">候補一覧</div>
+        <div class="candidate-item active"><strong>DSC_1201</strong><span>同じフォルダー / 大文字違い</span></div>
+        <div class="candidate-item"><strong>DSC_1207</strong><span>曖昧 / 同時刻2件</span></div>
+        <div class="candidate-item"><strong>DSC_1214</strong><span>ファイル名が近似</span></div>
+      </aside>
+      <main class="candidate-center">
+        <div class="candidate-card"><div class="thumb"><svg viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="320" fill="#95a798"/><circle cx="210" cy="70" r="38" fill="#eadba8"/><path d="M0 230l70-100 50 50 40-32 100 140v32H0z" fill="#596e5d"/></svg></div><div class="label">NEF / 埋め込みプレビュー</div></div>
+        <div class="candidate-card"><div class="thumb"><svg viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="320" fill="#95a798"/><circle cx="210" cy="70" r="38" fill="#eadba8"/><path d="M0 230l70-100 50 50 40-32 100 140v32H0z" fill="#596e5d"/></svg></div><div class="label">JPEG / サムネイル</div></div>
+      </main>
+      <aside class="candidate-side">
+        <h3 style="margin-top:0">候補理由</h3>
+        <p><strong>曖昧</strong></p>
+        <div class="field"><label>フォルダー</label><input value="一致"></div>
+        <div class="field"><label>ファイル名</label><input value="大文字違い"></div>
+        <div class="field"><label>撮影時刻</label><input value="一致"></div>
+        <div class="section">
+          <button class="button primary" style="width:100%;margin-bottom:8px">承認してペア作成</button>
+          <button class="button" style="width:100%">拒否</button>
+        </div>
+        <p class="small-note">拒否後は再スキャンで候補を自動復活させません。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page" id="backup">
+    <div class="page-heading">
+      <div><h1>7. バックアップ・復元</h1><p>写真原本ではなく、アプリ内部DBの保護と復元</p></div>
+      <span class="badge">最終バックアップ: 2026/12/31 12:10</span>
+    </div>
+    <div class="library-shell">
+      <aside class="left">
+        <div class="nav-title">グローバル</div>
+        <div class="nav-item"><span>写真一覧</span></div>
+        <div class="nav-item"><span>ライブラリ</span></div>
+        <div class="nav-item"><span>ペア候補</span><span class="count">3</span></div>
+        <div class="nav-item"><span>ジョブ</span><span class="count">1</span></div>
+        <div class="nav-item active"><span>バックアップ・復元</span></div>
+      </aside>
+      <main class="library-main">
+        <div class="topbar" style="padding:0 0 12px;border-bottom:0">
+          <h2 style="margin:0;font-size:16px">バックアップ履歴</h2>
+          <button class="button primary" style="margin-left:auto">バックアップを作成</button>
+        </div>
+        <div class="notice">バックアップ対象はDBのみです。写真原本のバックアップはmacOSまたはバックアップソフトウェアで別途管理します。</div>
+        <div class="library-table">
+          <div class="table-row header"><span>作成日時</span><span>保存先</span><span>検証状態</span><span>操作</span></div>
+          <div class="table-row"><div><strong>2026/12/31 12:10</strong><br><span class="small-note">スキーマ v1</span></div><span>/Users/example/Backups/Re</span><span class="state-ok">整合性確認済み</span><button class="button">復元プレビュー</button></div>
+          <div class="table-row"><div><strong>2026/12/30 18:22</strong><br><span class="small-note">スキーマ v1</span></div><span>/Volumes/Backup/reminiscence.db</span><span class="state-ok">整合性確認済み</span><button class="button">復元プレビュー</button></div>
+          <div class="table-row"><div><strong>2026/12/29 09:05</strong><br><span class="small-note">スキーマ v1</span></div><span>/Users/example/Backups/Re</span><span class="badge warning">未検証</span><button class="button">検証</button></div>
+        </div>
+
+        <div class="modal" style="width:100%;margin-top:14px;box-shadow:none">
+          <div class="modal-header">
+            <h2>復元プレビュー</h2>
+            <span class="badge warning">確認後に実行</span>
+          </div>
+          <div class="modal-body" style="max-height:260px">
+            <div class="status-grid">
+              <div class="status-card"><strong>2026/12/31</strong>バックアップ作成日時</div>
+              <div class="status-card"><strong>v1</strong>スキーマバージョン</div>
+              <div class="status-card"><strong>整合性OK</strong>検査結果</div>
+            </div>
+            <div class="file-list">
+              <div class="file-row"><span class="badge">DB</span><div><strong>復元対象</strong><code>/Users/example/Library/Application Support/Re/app.db</code></div><span>現在DB</span></div>
+              <div class="file-row"><span class="badge">安全コピー</span><div><strong>復元前に作成</strong><code>/Users/example/Backups/Re/pre-restore.db</code></div><span>自動作成</span></div>
+            </div>
+            <div class="notice" style="border-color:#dec994;background:var(--warning-soft);color:#674810">
+              復元後は再スキャンを案内します。原本が移動・削除・変更されている場合は、現在のフォルダー状態へ再同期します。
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="button">キャンセル</button>
+            <button class="button primary">復元を実行</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+</body>
+</html>
